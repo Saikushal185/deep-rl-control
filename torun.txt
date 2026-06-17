@@ -1,0 +1,28 @@
+HOW TO RUN — Deep Reinforcement Learning for Control
+====================================================
+
+1. Install dependencies:
+       pip install -r requirements.txt
+
+2. Define the GridWorld environment (start, goal, walls):
+       python3 src/generate_data.py
+
+3. Train the value-based agent (DQN: replay + target network):
+       python3 src/dqn.py
+
+4. Train the policy-based agent (REINFORCE policy gradient):
+       python3 src/reinforce.py
+
+5. Compare both vs a random policy and plot learning curves:
+       python3 src/compare.py
+
+Outputs:
+   reports/learning_curves.png — DQN vs REINFORCE vs random, smoothed
+   reports/summary.json        — final returns for each method
+   reports/dqn_metrics.json, reports/pg_metrics.json
+
+Or just run everything:  ./run.sh
+
+Note: the Q-network / policy-network and their autograd are implemented from
+scratch in NumPy (src/autograd.py, src/nets.py) so this runs with no RL or DL
+framework. The production swap is Gymnasium + Stable-Baselines3 (DQN/PPO).
